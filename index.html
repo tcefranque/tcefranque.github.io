@@ -3,778 +3,1017 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Tiago Chandiona Ernesto Franque | Perfil Académico</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Website académico de Tiago Chandiona Ernesto Franque — Estatística, Probabilidade e investigação.">
+<title>Tiago Chandiona Ernesto Franque | Academic Website</title>
 
 <style>
 :root {
-    --azul-profundo: #03142e;
-    --azul-escuro: #052b55;
-    --azul-medio: #075985;
-    --azul-vivo: #087eaa;
-    --ciano: #45d5f5;
-    --branco: #ffffff;
+  --bg: #071d35;
+  --bg2: #0b3455;
+  --text: #e8f4ff;
+  --muted: #c0d5e7;
+  --blue: #75d4f5;
+  --gold: #f2c46d;
+  --line: rgba(180,220,245,.23);
+  --max: 1120px;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #ffffff;
-    line-height: 1.7;
-    overflow-x: hidden;
-
-    background: linear-gradient(
-        135deg,
-        #03142e,
-        #052b55,
-        #075985,
-        #087eaa,
-        #03142e
-    );
-
-    background-size: 300% 300%;
-    animation: backgroundMove 18s ease infinite;
+  margin: 0;
+  padding: 10px;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.75;
+  background: linear-gradient(135deg, #06172c, #0a3152 48%, #104b70);
+  min-height: 100vh;
 }
 
-@keyframes backgroundMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+/* Moldura animada */
+@property --frame-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }
 
-/* =================================
-   CURVAS DE DISTRIBUIÇÃO NORMAL
-================================= */
-
-.normal-background {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 5px;
+  z-index: 100;
+  pointer-events: none;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background:
+    conic-gradient(
+      from var(--frame-angle),
+      #d69e36,
+      #55b8c9,
+      #176b87,
+      #9a83d5,
+      #d69e36
+    ) border-box;
+  -webkit-mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: frameRotation 11s linear infinite;
 }
 
-.gaussian {
-    position: absolute;
-    width: min(650px, 90vw);
-    height: 300px;
-    opacity: 0.65;
-    filter: drop-shadow(0 0 12px #45d5f5);
+@keyframes frameRotation {
+  to { --frame-angle: 360deg; }
 }
 
-.gaussian svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+/* Conteúdo */
+.wrap {
+  width: min(var(--max), calc(100% - 40px));
+  margin: auto;
 }
-
-.gaussian path {
-    fill: none;
-    stroke-width: 4;
-    stroke-linecap: round;
-}
-
-.curve-one {
-    top: 0%;
-    left: -10%;
-    animation: moveDown 12s ease-in-out infinite alternate;
-}
-
-.curve-two {
-    top: 25%;
-    right: -12%;
-    animation: moveUp 15s ease-in-out infinite alternate;
-}
-
-.curve-three {
-    top: 55%;
-    left: 5%;
-    animation: moveDown 14s ease-in-out infinite alternate;
-}
-
-.curve-four {
-    top: 80%;
-    right: -5%;
-    animation: moveUp 17s ease-in-out infinite alternate;
-}
-
-@keyframes moveDown {
-    0% {
-        transform: translateY(-70px) rotate(-5deg);
-    }
-    100% {
-        transform: translateY(70px) rotate(5deg);
-    }
-}
-
-@keyframes moveUp {
-    0% {
-        transform: translateY(70px) rotate(5deg);
-    }
-    100% {
-        transform: translateY(-70px) rotate(-5deg);
-    }
-}
-
-/* =================================
-   CONTEÚDO PRINCIPAL
-================================= */
 
 header,
 main,
 footer {
-    position: relative;
-    z-index: 1;
+  position: relative;
+  z-index: 2;
 }
 
-main {
-    width: min(1100px, 90%);
-    margin: auto;
-}
-
-/* =================================
-   CABEÇALHO
-================================= */
-
+/* Navegação simples */
 header {
-    background: rgba(2, 17, 42, 0.88);
-    border-bottom: 2px solid rgba(69, 213, 245, 0.65);
-
-    color: white;
-    padding: 18px 6%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-
-    backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(5, 25, 46, .96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
 }
 
-.logo {
-    font-size: 20px;
-    font-weight: bold;
-    color: #72e2ff;
+.nav {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--gold);
 }
 
 nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 17px;
-    align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.3s;
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 nav a:hover {
-    color: #45d5f5;
+  color: var(--blue);
 }
 
-.language-button {
-    background: #087eaa;
-    border: 1px solid #45d5f5;
-    color: white;
-    padding: 8px 15px;
-    border-radius: 20px;
-    cursor: pointer;
+.lang {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: 700;
 }
 
-/* =================================
-   APRESENTAÇÃO
-================================= */
-
+/* Introdução */
 .hero {
-    min-height: 450px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-
-    padding: 55px 35px;
-    margin: 40px 0;
-
-    background: rgba(2, 25, 60, 0.48);
-    border: 1px solid rgba(69, 213, 245, 0.55);
-    border-radius: 22px;
-
-    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
-    backdrop-filter: blur(8px);
+  padding: 75px 0 65px;
+  background: transparent;
 }
 
-.hero-content {
-    flex: 1;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr .6fr;
+  gap: 50px;
+  align-items: center;
 }
 
-.hero h1 {
-    font-size: clamp(30px, 5vw, 45px);
-    color: #72e2ff;
-    line-height: 1.2;
-    margin-bottom: 18px;
+.eyebrow {
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: .78rem;
+  font-weight: 800;
 }
 
-.hero h2 {
-    color: #ffffff;
-    font-size: 23px;
-    margin-bottom: 18px;
+h1 {
+  color: #f0f8ff;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  margin: 14px 0 20px;
 }
 
-.hero p {
-    font-size: 17px;
-    color: #e4f8ff;
+.lead {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 750px;
 }
 
-.profile-image {
-    width: 250px;
-    height: 290px;
-    object-fit: cover;
-    border-radius: 18px;
-    border: 4px solid #45d5f5;
-    box-shadow: 0 0 25px rgba(69,213,245,0.4);
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
 }
 
-/* =================================
-   SECÇÕES
-================================= */
+.btn {
+  display: inline-block;
+  padding: 10px 17px;
+  color: white;
+  background: #087ba8;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 700;
+}
 
+.btn.secondary {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.portrait-frame {
+  width: min(100%, 310px);
+  aspect-ratio: 4 / 5;
+  padding: 5px;
+  border-radius: 12px;
+  justify-self: end;
+  background: linear-gradient(135deg, #d69e36, #55b8c9, #176b87, #9a83d5);
+  animation: portraitGlow 5s ease-in-out infinite;
+}
+
+@keyframes portraitGlow {
+  50% {
+    box-shadow: 0 0 25px rgba(90,205,245,.4);
+  }
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: 9px;
+  background: #123c60;
+}
+
+/* Secções sem cartões nem cabeçalhos de caixa */
 section {
-    padding: 35px;
-    margin: 30px 0;
-
-    background: rgba(2, 25, 60, 0.48);
-    color: #ffffff;
-
-    border: 1px solid rgba(69, 213, 245, 0.45);
-    border-radius: 18px;
-
-    box-shadow: 0 10px 30px rgba(0,0,0,0.20);
-    backdrop-filter: blur(8px);
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
 }
 
-section h2 {
-    color: #72e2ff;
-    font-size: 27px;
-    margin-bottom: 20px;
-
-    border-bottom: 2px solid #45d5f5;
-    padding-bottom: 10px;
+h2 {
+  color: #8bdfff;
+  font-size: 1.75rem;
+  margin: 0 0 18px;
+  font-weight: 700;
 }
 
-section h3 {
-    color: #80eaff;
-    margin: 18px 0 8px;
+h3 {
+  color: #d9efff;
+  font-size: 1.12rem;
+  margin: 24px 0 7px;
 }
 
-section p {
-    margin-bottom: 13px;
-    color: #f0faff;
+h4 {
+  color: #d9efff;
 }
 
-section ul {
-    padding-left: 25px;
+p {
+  margin: 8px 0 14px;
 }
 
-section li {
-    margin-bottom: 9px;
+.section-intro {
+  color: var(--muted);
+  max-width: 850px;
+  margin-bottom: 25px;
 }
 
-section a {
-    color: #80eaff;
+.meta,
+.small {
+  color: var(--muted);
+  font-size: .91rem;
 }
 
-/* =================================
-   CARTÕES
-================================= */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(230px, 1fr)
-    );
-
-    gap: 20px;
+a {
+  color: var(--blue);
+  text-decoration: none;
 }
 
-.card {
-    padding: 22px;
-    border-radius: 14px;
-
-    background: rgba(8, 126, 170, 0.25);
-    color: #ffffff;
-
-    border: 1px solid rgba(69, 213, 245, 0.4);
-    border-left: 5px solid #45d5f5;
-
-    transition: transform 0.3s, box-shadow 0.3s;
+a:hover {
+  color: #c5efff;
+  text-decoration: underline;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 20px rgba(69,213,245,0.3);
+/* Áreas de interesse */
+.tag {
+  display: inline-block;
+  color: #c8edff;
+  border: 1px solid rgba(130,205,240,.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin: 4px 5px 4px 0;
+  font-size: .82rem;
 }
 
-.card h3 {
-    margin-top: 0;
-    color: #72e2ff;
+/* Percurso académico e profissional */
+.timeline {
+  border-left: 2px solid rgba(120,205,240,.45);
+  margin-left: 8px;
+  padding-left: 23px;
+  display: grid;
+  gap: 25px;
 }
 
-.card p {
-    color: #f0faff;
+.timeline-item {
+  position: relative;
 }
 
-/* =================================
-   CONTACTO
-================================= */
-
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 15px;
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  background: var(--blue);
+  border: 3px solid #123c60;
+  border-radius: 50%;
 }
 
-.contact-links a {
-    display: inline-block;
-    padding: 10px 17px;
-    border-radius: 25px;
-
-    color: white;
-    background: rgba(8,126,170,0.75);
-    border: 1px solid #45d5f5;
-
-    text-decoration: none;
-    transition: 0.3s;
+.year {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: .88rem;
 }
 
-.contact-links a:hover {
-    background: #087eaa;
-    box-shadow: 0 0 15px rgba(69,213,245,0.5);
+/* Publicações e orientações */
+.pub {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-/* =================================
-   RODAPÉ
-================================= */
+.pub:last-child {
+  border-bottom: none;
+}
 
+.orient-list {
+  display: grid;
+  gap: 18px;
+}
+
+.orient-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.orient-item strong {
+  color: #e4f4ff;
+}
+
+/* Recursos académicos */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 35px;
+  margin-top: 25px;
+}
+
+.resource-card {
+  padding: 10px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resource-icon {
+  font-size: 1.7rem;
+}
+
+.resource-card p {
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+.resource-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.private-note {
+  border-left: 3px solid var(--gold);
+  padding: 12px 18px;
+  margin-top: 25px;
+  background: rgba(120,91,35,.12);
+}
+
+.coords {
+  font-family: Consolas, monospace;
+  color: #bdeaff;
+  overflow-wrap: anywhere;
+}
+
+.source-note {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: 18px;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+/* Rodapé */
 footer {
-    text-align: center;
-    padding: 30px 15px;
-    margin-top: 50px;
-
-    background: rgba(2, 17, 42, 0.92);
-    color: white;
-
-    border-top: 2px solid rgba(69,213,245,0.55);
+  background: rgba(3,17,33,.75);
+  color: var(--muted);
+  padding: 30px 0;
 }
 
-footer p {
-    margin: 5px;
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-/* =================================
-   RESPONSIVIDADE
-================================= */
-
-@media (max-width: 750px) {
-
-    header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    nav {
-        justify-content: center;
-    }
-
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding: 35px 20px;
-    }
-
-    .profile-image {
-        width: 210px;
-        height: 240px;
-    }
-
-    section {
-        padding: 25px 20px;
-    }
-
-    .gaussian {
-        width: 95vw;
-    }
+/* Curvas normais em movimento vertical */
+.normal-background {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-/* =================================
-   ACESSIBILIDADE
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
-    }
+.normal-curve {
+  position: absolute;
+  top: 0;
+  width: clamp(250px, 38vw, 520px);
+  height: auto;
+  fill: none;
+  animation: gaussianDown 28s linear infinite;
+  filter: drop-shadow(0 0 9px rgba(90,210,255,.3));
 }
 
+.normal-curve .curve-axis {
+  stroke: #a4dcf5;
+  stroke-width: 1.2;
+  opacity: .28;
+}
+
+.normal-curve .curve-line {
+  stroke: #58d2ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: .58;
+}
+
+.curve-a {
+  left: -8%;
+  animation-delay: 0s;
+}
+
+.curve-b {
+  right: -10%;
+  animation-delay: -7s;
+}
+
+.curve-b .curve-line {
+  stroke: #f2c46d;
+}
+
+.curve-c {
+  left: 12%;
+  animation-delay: -14s;
+}
+
+.curve-c .curve-line {
+  stroke: #70e0d0;
+}
+
+.curve-d {
+  right: 7%;
+  animation-delay: -21s;
+}
+
+.curve-d .curve-line {
+  stroke: #bba5ff;
+}
+
+@keyframes gaussianDown {
+  from {
+    transform: translateY(-110vh);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* Responsividade */
+@media(max-width: 850px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .portrait-frame {
+    justify-self: start;
+    width: 245px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+}
+
+@media(max-width: 620px) {
+  body {
+    padding: 7px;
+  }
+
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 0;
+  }
+
+  nav {
+    gap: 8px 12px;
+  }
+
+  nav a {
+    font-size: .79rem;
+  }
+
+  .wrap {
+    width: calc(100% - 24px);
+  }
+
+  .hero {
+    padding: 45px 0;
+  }
+
+  section {
+    padding: 38px 0;
+  }
+
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .normal-curve {
+    width: 75vw;
+  }
+
+  .curve-a { left: -25%; }
+  .curve-b { right: -28%; }
+  .curve-c { left: -15%; }
+  .curve-d { right: -22%; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  body::before,
+  .portrait-frame,
+  .normal-curve {
+    animation: none;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- FUNDO COM CURVAS NORMAIS -->
-
+<!-- Curvas de distribuição normal -->
 <div class="normal-background" aria-hidden="true">
 
-    <div class="gaussian curve-one">
-        <svg viewBox="0 0 600 300">
-            <path
-                d="M20 250 C150 250 190 40 300 40 C410 40 450 250 580 250"
-                stroke="#45d5f5"/>
-        </svg>
-    </div>
+<svg class="normal-curve curve-a" viewBox="0 0 520 240">
+<path class="curve-axis" d="M12 210 H508"/>
+<path class="curve-line" d="M12 210 C105 210 142 196 178 139 C211 87 224 27 260 27 C296 27 309 87 342 139 C378 196 415 210 508 210"/>
+</svg>
 
-    <div class="gaussian curve-two">
-        <svg viewBox="0 0 600 300">
-            <path
-                d="M20 250 C170 250 210 80 300 80 C390 80 430 250 580 250"
-                stroke="#ffffff"/>
-        </svg>
-    </div>
+<svg class="normal-curve curve-b" viewBox="0 0 520 240">
+<path class="curve-axis" d="M12 210 H508"/>
+<path class="curve-line" d="M12 210 C145 210 177 180 205 143 C229 111 237 76 260 76 C283 76 291 111 315 143 C343 180 375 210 508 210"/>
+</svg>
 
-    <div class="gaussian curve-three">
-        <svg viewBox="0 0 600 300">
-            <path
-                d="M20 250 C120 250 220 15 300 15 C380 15 480 250 580 250"
-                stroke="#80f0ff"/>
-        </svg>
-    </div>
+<svg class="normal-curve curve-c" viewBox="0 0 520 240">
+<path class="curve-axis" d="M12 210 H508"/>
+<path class="curve-line" d="M12 210 C155 210 194 195 221 123 C239 75 244 13 260 13 C276 13 281 75 299 123 C326 195 365 210 508 210"/>
+</svg>
 
-    <div class="gaussian curve-four">
-        <svg viewBox="0 0 600 300">
-            <path
-                d="M20 250 C190 250 230 110 300 110 C370 110 410 250 580 250"
-                stroke="#b6c7ff"/>
-        </svg>
-    </div>
+<svg class="normal-curve curve-d" viewBox="0 0 520 240">
+<path class="curve-axis" d="M12 210 H508"/>
+<path class="curve-line" d="M12 210 C91 210 132 185 171 153 C207 124 229 99 260 99 C291 99 313 124 349 153 C388 185 429 210 508 210"/>
+</svg>
 
 </div>
 
-<!-- CABEÇALHO -->
-
 <header>
+<div class="wrap nav">
+<a class="brand" href="#home">TCF<span>.</span></a>
 
-    <div class="logo">
-        Perfil Académico
-    </div>
-
-    <nav>
-        <a href="#sobre">Sobre</a>
-        <a href="#investigacao">Investigação</a>
-        <a href="#formacao">Formação</a>
-        <a href="#experiencia">Experiência</a>
-        <a href="#publicacoes">Publicações</a>
-        <a href="#orientacoes">Orientações</a>
-        <a href="#materiais">Materiais</a>
-        <a href="#contacto">Contacto</a>
-
-        <button class="language-button" onclick="changeLanguage()">
-            EN / PT
-        </button>
-    </nav>
-
+<nav aria-label="Navegação principal">
+<a href="#about" data-pt="Sobre" data-en="About">Sobre</a>
+<a href="#research" data-pt="Investigação" data-en="Research">Investigação</a>
+<a href="#education" data-pt="Formação" data-en="Education">Formação</a>
+<a href="#experience" data-pt="Experiência" data-en="Experience">Experiência</a>
+<a href="#publications" data-pt="Publicações" data-en="Publications">Publicações</a>
+<a href="#supervision" data-pt="Orientações" data-en="Supervision">Orientações</a>
+<a href="#materials" data-pt="Materiais" data-en="Resources">Materiais</a>
+<a href="#locations" data-pt="Localização" data-en="Locations">Localização</a>
+<a href="#contact" data-pt="Contacto" data-en="Contact">Contacto</a>
+<button class="lang" id="langToggle" type="button">EN</button>
+</nav>
+</div>
 </header>
 
 <main>
 
 <!-- APRESENTAÇÃO -->
+<div class="hero" id="home">
+<div class="wrap hero-grid">
 
-<div class="hero">
+<div>
+<div class="eyebrow" data-pt="Estatística · Probabilidade · Investigação" data-en="Statistics · Probability · Research">Estatística · Probabilidade · Investigação</div>
 
-    <div class="hero-content">
+<h1>Tiago Chandiona Ernesto Franque</h1>
 
-        <h1>Tiago Chandiona Ernesto Franque</h1>
+<p class="lead"
+data-pt="Docente universitário e investigador. Doutorando em Estatística na Universidade Federal de Minas Gerais (UFMG), com interesse em métodos estatísticos, regressão, séries temporais e modelação de dados de contagem."
+data-en="University lecturer and researcher. PhD candidate in Statistics at the Federal University of Minas Gerais (UFMG), interested in statistical methods, regression, time series and count-data modelling.">
+Docente universitário e investigador. Doutorando em Estatística na Universidade Federal de Minas Gerais (UFMG), com interesse em métodos estatísticos, regressão, séries temporais e modelação de dados de contagem.
+</p>
 
-        <h2>Investigador | Académico</h2>
+<div class="hero-actions">
+<a class="btn" href="#research" data-pt="Conheça a minha investigação" data-en="Explore my research">Conheça a minha investigação</a>
+<a class="btn secondary" href="https://lattes.cnpq.br/5307470116965404" target="_blank" rel="noopener">Currículo Lattes ↗</a>
+</div>
+</div>
 
-        <p>
-            Bem-vindo ao meu espaço académico e profissional.
-            Aqui apresento a minha formação, experiência,
-            atividades de investigação, publicações e interesses
-            científicos.
-        </p>
+<div class="portrait-frame">
+<img class="portrait" src="images/foto.jpg" alt="Fotografia de Tiago Chandiona Ernesto Franque" width="1200" height="1500">
+</div>
 
-    </div>
-
-    <img
-        src="images/foto.jpg"
-        alt="Fotografia de Tiago Chandiona Ernesto Franque"
-        class="profile-image">
-
+</div>
 </div>
 
 <!-- SOBRE -->
+<section id="about">
+<div class="wrap">
+<h2 data-pt="Sobre mim" data-en="About me">Sobre mim</h2>
 
-<section id="sobre">
+<p class="section-intro"
+data-pt="Sou docente assistente da Universidade Save e doutorando em Estatística na UFMG. A minha trajetória reúne ensino, investigação e aplicação de métodos estatísticos a problemas científicos e sociais."
+data-en="I am an Assistant Lecturer at Universidade Save and a PhD candidate in Statistics at UFMG. My academic path brings together teaching, research and the application of statistical methods to scientific and social problems.">
+Sou docente assistente da Universidade Save e doutorando em Estatística na UFMG. A minha trajetória reúne ensino, investigação e aplicação de métodos estatísticos a problemas científicos e sociais.
+</p>
 
-    <h2>Sobre Mim</h2>
+<h3 data-pt="Áreas de interesse" data-en="Research interests">Áreas de interesse</h3>
+<span class="tag">Estatística</span>
+<span class="tag">Probabilidade</span>
+<span class="tag">Regressão</span>
+<span class="tag">Séries temporais</span>
+<span class="tag">Modelos de contagem</span>
+<span class="tag">Estatística espaço-temporal</span>
+<span class="tag">Econometria</span>
 
-    <p>
-        Sou um profissional com interesse na investigação científica,
-        no desenvolvimento académico e na produção de conhecimento.
-    </p>
-
-    <p>
-        Este espaço reúne informações sobre o meu percurso académico,
-        experiência profissional, atividades científicas e áreas
-        de interesse.
-    </p>
-
+<h3 data-pt="Identificadores académicos" data-en="Academic profiles">Identificadores académicos</h3>
+<p><a href="https://lattes.cnpq.br/5307470116965404" target="_blank" rel="noopener">Currículo Lattes</a></p>
+<p><a href="https://orcid.org/0009-0008-7613-5098" target="_blank" rel="noopener">ORCID: 0009-0008-7613-5098</a></p>
+</div>
 </section>
 
 <!-- INVESTIGAÇÃO -->
+<section id="research">
+<div class="wrap">
+<h2 data-pt="Investigação" data-en="Research">Investigação</h2>
 
-<section id="investigacao">
+<p class="section-intro" data-pt="A minha investigação concentra-se no desenvolvimento metodológico em análise de regressão, séries temporais e inferência estatística avançada." data-en="My research focuses on methodological development in regression analysis, time series and advanced statistical inference.">
+A minha investigação concentra-se no desenvolvimento metodológico em análise de regressão, séries temporais e inferência estatística avançada.
+</p>
 
-    <h2>Investigação</h2>
+<h3>PST-PINGARCH</h3>
+<p data-pt="Modelos periódicos espaço-temporais Poisson-INGARCH para dados de contagem, considerando dependência temporal, interação espacial e variação periódica."
+data-en="Periodic spatio-temporal Poisson-INGARCH models for count data, accounting for temporal dependence, spatial interaction and periodic variation.">
+Modelos periódicos espaço-temporais Poisson-INGARCH para dados de contagem, considerando dependência temporal, interação espacial e variação periódica.
+</p>
 
-    <p>
-        As minhas atividades de investigação estão relacionadas com
-        o desenvolvimento científico, a análise de dados e a aplicação
-        de métodos quantitativos em problemas de interesse académico.
-    </p>
+<h3 data-pt="Regressão M-quantílica" data-en="M-quantile regression">Regressão M-quantílica</h3>
+<p data-pt="Desenvolvimento de métodos robustos de estimação e propriedades assintóticas para modelos de contagem."
+data-en="Development of robust estimation methods and asymptotic properties for count-data models.">
+Desenvolvimento de métodos robustos de estimação e propriedades assintóticas para modelos de contagem.
+</p>
 
-    <div class="cards">
+<h3 data-pt="Séries temporais e previsão" data-en="Time series and forecasting">Séries temporais e previsão</h3>
+<p data-pt="Modelação de séries temporais, regressão dinâmica, modelos harmónicos e previsão de procura."
+data-en="Time-series modelling, dynamic regression, harmonic models and demand forecasting.">
+Modelação de séries temporais, regressão dinâmica, modelos harmónicos e previsão de procura.
+</p>
 
-        <div class="card">
-            <h3>Estatística</h3>
-            <p>
-                Métodos estatísticos, modelação e análise de dados.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Modelação Matemática</h3>
-            <p>
-                Desenvolvimento e aplicação de modelos matemáticos
-                para estudar fenómenos complexos.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Investigação Científica</h3>
-            <p>
-                Produção de conhecimento e divulgação de resultados
-                científicos.
-            </p>
-        </div>
-
-    </div>
-
+<h3 data-pt="Aplicações epidemiológicas e ambientais" data-en="Epidemiological and environmental applications">Aplicações epidemiológicas e ambientais</h3>
+<p data-pt="Aplicação de métodos estatísticos a dados de contagem, fenómenos epidemiológicos e eventos ambientais."
+data-en="Application of statistical methods to count data, epidemiological phenomena and environmental events.">
+Aplicação de métodos estatísticos a dados de contagem, fenómenos epidemiológicos e eventos ambientais.
+</p>
+</div>
 </section>
 
 <!-- FORMAÇÃO -->
+<section id="education">
+<div class="wrap">
+<h2 data-pt="Formação académica" data-en="Education">Formação académica</h2>
 
-<section id="formacao">
+<div class="timeline">
 
-    <h2>Formação Académica</h2>
+<div class="timeline-item">
+<div class="year">2024 – atual / present</div>
+<h3 data-pt="Doutoramento em Estatística" data-en="PhD in Statistics">Doutoramento em Estatística</h3>
+<div class="meta">Universidade Federal de Minas Gerais (UFMG), Belo Horizonte, Brasil</div>
+<p class="small" data-pt="Orientador: Prof. Dr. Valdério Anselmo Reisen. Investigação em modelos periódicos espaço-temporais Poisson-INGARCH e regressão M-quantílica."
+data-en="Advisor: Prof. Valdério Anselmo Reisen. Research on periodic spatio-temporal Poisson-INGARCH models and M-quantile regression.">
+Orientador: Prof. Dr. Valdério Anselmo Reisen. Investigação em modelos periódicos espaço-temporais Poisson-INGARCH e regressão M-quantílica.
+</p>
+</div>
 
-    <div class="cards">
+<div class="timeline-item">
+<div class="year">2022–2024</div>
+<h3 data-pt="Mestrado em Estatística" data-en="Master's degree in Statistics">Mestrado em Estatística</h3>
+<div class="meta">Universidade de Brasília (UnB), Brasília, Brasil</div>
+<p class="small" data-pt="Dissertação: “Modelo de regressão log de sobrevivências proporcionais para dados discretos com presença de censura”. Orientador: Prof. Dr. Eduardo Yoshio Nakano."
+data-en="Dissertation: “Modelo de regressão log de sobrevivências proporcionais para dados discretos com presença de censura”. Advisor: Prof. Eduardo Yoshio Nakano.">
+Dissertação: “Modelo de regressão log de sobrevivências proporcionais para dados discretos com presença de censura”. Orientador: Prof. Dr. Eduardo Yoshio Nakano.
+</p>
+</div>
 
-        <div class="card">
-            <h3>Doutoramento</h3>
-            <p>
-                Inserir aqui o curso, a instituição e o período de formação.
-            </p>
-        </div>
+<div class="timeline-item">
+<div class="year">2010–2014</div>
+<h3 data-pt="Licenciatura em Ensino de Matemática" data-en="Bachelor's degree in Mathematics Education">Licenciatura em Ensino de Matemática</h3>
+<div class="meta">Universidade Pedagógica de Moçambique, Maputo</div>
+<p class="small" data-pt="Trabalho: “Aplicação de Homotetias na Vida Práctica — O caso de Construção de Um Tecto de Palhota”. Orientador: Prof. Dr. Evaristo Domingos Uaila."
+data-en="Undergraduate project: “Aplicação de Homotetias na Vida Práctica — O caso de Construção de Um Tecto de Palhota”. Advisor: Prof. Evaristo Domingos Uaila.">
+Trabalho: “Aplicação de Homotetias na Vida Práctica — O caso de Construção de Um Tecto de Palhota”. Orientador: Prof. Dr. Evaristo Domingos Uaila.
+</p>
+</div>
 
-        <div class="card">
-            <h3>Mestrado</h3>
-            <p>
-                Inserir aqui o curso, a instituição e o ano de conclusão.
-            </p>
-        </div>
+</div>
 
-        <div class="card">
-            <h3>Licenciatura</h3>
-            <p>
-                Inserir aqui o curso, a instituição e o ano de conclusão.
-            </p>
-        </div>
-
-    </div>
-
+<p class="small">Graduação concluída em 2014.</p>
+</div>
 </section>
 
 <!-- EXPERIÊNCIA -->
+<section id="experience">
+<div class="wrap">
+<h2 data-pt="Experiência profissional e académica" data-en="Professional and academic experience">Experiência profissional e académica</h2>
 
-<section id="experiencia">
+<div class="timeline">
 
-    <h2>Experiência Profissional</h2>
+<div class="timeline-item">
+<div class="year">2025–atual / present</div>
+<h3 data-pt="Professor visitante — Universidade Federal de Minas Gerais (UFMG)" data-en="Visiting Professor — Federal University of Minas Gerais (UFMG)">Professor visitante — Universidade Federal de Minas Gerais (UFMG)</h3>
+<p data-pt="Docência da disciplina de Introdução à Estatística e Probabilidade em cursos de graduação."
+data-en="Teaching Introduction to Statistics and Probability to undergraduate students.">
+Docência da disciplina de Introdução à Estatística e Probabilidade em cursos de graduação.
+</p>
+</div>
 
-    <p>
-        Inserir aqui as instituições onde desenvolveu atividades
-        profissionais, os cargos desempenhados e as principais
-        responsabilidades.
-    </p>
+<div class="timeline-item">
+<div class="year">2021–atual / present</div>
+<h3 data-pt="Assistente Universitário — Universidade Save, Moçambique" data-en="Assistant Lecturer — Universidade Save, Mozambique">Assistente Universitário — Universidade Save, Moçambique</h3>
+<p data-pt="Departamento de Ciências Exactas, Faculdade de Ciências Naturais e Exactas."
+data-en="Department of Exact Sciences, Faculty of Natural and Exact Sciences.">
+Departamento de Ciências Exactas, Faculdade de Ciências Naturais e Exactas.
+</p>
+</div>
 
+<div class="timeline-item">
+<div class="year">2015–2020</div>
+<h3 data-pt="Professor de Matemática — Ministério da Educação e Cultura, Moçambique" data-en="Mathematics Teacher — Ministry of Education and Culture, Mozambique">Professor de Matemática — Ministério da Educação e Cultura, Moçambique</h3>
+<p data-pt="Experiência de ensino de Matemática nos níveis fundamental e médio."
+data-en="Teaching Mathematics at primary and secondary education levels.">
+Experiência de ensino de Matemática nos níveis fundamental e médio.
+</p>
+</div>
+
+</div>
+</div>
 </section>
 
 <!-- LOCALIZAÇÃO -->
+<section id="locations">
+<div class="wrap">
+<h2 data-pt="Localização geográfica das instituições" data-en="Geographical locations of institutions">Localização geográfica das instituições</h2>
 
-<section id="localizacao">
+<p class="section-intro" data-pt="Referências geográficas das instituições que integram a minha trajetória académica e profissional. As coordenadas da UniSave identificam a localidade de Chongoene, como referência aproximada da sede universitária; não representam a entrada exata do campus."
+data-en="Geographical references for the institutions in my academic and professional path. The UniSave coordinates identify the locality of Chongoene as an approximate reference for the university headquarters; they do not represent the exact campus entrance.">
+Referências geográficas das instituições que integram a minha trajetória académica e profissional. As coordenadas da UniSave identificam a localidade de Chongoene, como referência aproximada da sede universitária; não representam a entrada exata do campus.
+</p>
 
-    <h2>Localização</h2>
+<h3>Universidade Federal de Minas Gerais (UFMG)</h3>
+<p class="meta">Campus Pampulha · Belo Horizonte, Minas Gerais, Brasil</p>
+<p class="coords">Latitude: −19.869159<br>Longitude: −43.966363</p>
+<a class="map-link" href="https://www.google.com/maps?q=-19.869159,-43.966363" target="_blank" rel="noopener">Abrir localização no mapa ↗</a>
 
-    <p>
-        Inserir aqui a cidade, o país e a instituição de trabalho
-        ou investigação.
-    </p>
+<h3>Universidade Save (UniSave)</h3>
+<p class="meta">Campus-sede · Chongoene, Província de Gaza, Moçambique</p>
+<p class="coords">Latitude: −25.019444<br>Longitude: 33.796111</p>
+<a class="map-link" href="https://www.google.com/maps?q=-25.019444,33.796111" target="_blank" rel="noopener">Abrir localização no mapa ↗</a>
 
+<p class="source-note">Coordenadas aproximadas da localidade de Chongoene; confirmar a posição exata do edifício/campus antes de usar como referência de navegação.</p>
+
+<p class="source-note">
+Fontes de localização:
+<a href="https://visite.museus.gov.br/instituicoes/museu-de-ciencias-morfologicas-da-universidade-federal-de-minas-gerais/" target="_blank" rel="noopener">geolocalização no Campus Pampulha/UFMG</a> ·
+<a href="https://unisave.ac.mz/" target="_blank" rel="noopener">Universidade Save</a> ·
+<a href="https://instituto-camoes.pt/sobre/onde-estamos/mocambique" target="_blank" rel="noopener">referência institucional ao Campus de Chongoene</a>.
+</p>
+</div>
 </section>
 
 <!-- PUBLICAÇÕES -->
+<section id="publications">
+<div class="wrap">
+<h2 data-pt="Publicações" data-en="Publications">Publicações</h2>
 
-<section id="publicacoes">
+<div class="pub">
+<h3>Modelo de Regressão Log de Sobrevivências Proporcionais Para Dados Discretos com Presença de Censura</h3>
+<p class="meta">Tiago Chandiona Ernesto Franque; Marcelo Ramos Pereira Cardial; Eduardo Yoshio Nakano. <em>Mathematics</em>, v. 13, p. 800–814, 2025.</p>
+</div>
 
-    <h2>Publicações Científicas</h2>
+<div class="pub">
+<h3>Modelos BATS, Regressão Dinâmica, Harmônica e TBATS na modelagem da demanda de energia elétrica no Sudeste do Brasil (2018–2019)</h3>
+<p class="meta">Tiago Chandiona Ernesto Franque; D. C. G. Ernesto; E. Y. Nakano; J. A. Fiorucci. <em>SIGMAE</em>, v. 12, p. 187–200, 2023.</p>
+</div>
 
-    <p>
-        Apresentação de artigos científicos, capítulos de livros,
-        comunicações e outros trabalhos académicos.
-    </p>
+<div class="pub">
+<h3 data-pt="Material didático" data-en="Teaching material">Material didático</h3>
+<p class="meta">FRANQUE, T. C. E. et al. <em>Matemática — Exames resolvidos, 2014–2018, 12ª Classe</em>. Material de apoio didático. Maputo: Ministério da Educação e Desenvolvimento Humano, 2019.</p>
+</div>
 
-    <ul>
-        <li>Inserir título da publicação, autores e ano.</li>
-        <li>Inserir DOI ou ligação para o artigo, quando disponível.</li>
-    </ul>
-
+<p class="small" data-pt="Registos transcritos do Currículo Lattes; consulte o perfil para a lista atualizada."
+data-en="Records transcribed from the Lattes CV; consult the profile for the updated list.">
+Registos transcritos do Currículo Lattes; consulte o perfil para a lista atualizada.
+</p>
+</div>
 </section>
 
 <!-- ORIENTAÇÕES -->
+<section id="supervision">
+<div class="wrap">
+<h2 data-pt="Orientações e supervisões" data-en="Supervision">Orientações e supervisões</h2>
 
-<section id="orientacoes">
+<p class="section-intro" data-pt="Registos de orientações concluídas e em andamento, conforme o Currículo Lattes."
+data-en="Completed and ongoing supervision records, as listed in the Lattes CV.">
+Registos de orientações concluídas e em andamento, conforme o Currículo Lattes.
+</p>
 
-    <h2>Orientações Académicas</h2>
+<h3 data-pt="Trabalhos de conclusão de curso de graduação — concluídos" data-en="Undergraduate final projects — completed">Trabalhos de conclusão de curso de graduação — concluídos</h3>
 
-    <p>
-        Inserir informações sobre orientações de trabalhos académicos,
-        projetos de investigação e acompanhamento de estudantes.
-    </p>
+<div class="orient-list">
+<article class="orient-item">
+<strong>José Jorge Sitoe (2024)</strong>
+<p>Aplicação de modelos de regressão Linear na modelagem de consumo de água no povoado de Nuvungene-Moçambique.</p>
+<span class="small">Licenciatura em Ensino de Matemática — Universidade Save</span>
+</article>
 
+<article class="orient-item">
+<strong>Jamisse Mário Limeme (2023)</strong>
+<p>Aplicação do Jogo Torre de Hanói no Processo de Ensino-Aprendizagem de Função Exponencial: Caso do Estudo da 10ª Classe da Escola Secundária Ndambine 2000.</p>
+<span class="small">Licenciatura em Ensino de Matemática — Universidade Save</span>
+</article>
+</div>
+
+<h3 data-pt="Monografias — concluídas" data-en="Monographs — completed">Monografias — concluídas</h3>
+
+<div class="orient-list">
+<article class="orient-item">
+<strong>Azore Sérgio Macamo (2025)</strong>
+<p>Aplicação das Matrizes na Análise do Desempenho Desportivo: Caso da Modalidade de Futebol 11 no Campeonato Nacional.</p>
+<span class="small">Licenciatura em Matemática com Especialização em Ensino — Universidade Save</span>
+</article>
+
+<article class="orient-item">
+<strong>Zélio Sérgio Bila (2025)</strong>
+<p>Impacto do Nível de Escolaridade, Género e Idade na Evolução do Estágio de Infecção pelo HIV/SIDA — Caso de Estudo do Centro de Saúde Patrice Lumumba da Cidade de Xai-Xai, Gaza.</p>
+<span class="small">Licenciatura em Matemática com Especialização em Ensino — Universidade Save</span>
+</article>
+
+<article class="orient-item">
+<strong>José Mbalame (2025)</strong>
+<p>Modelo de Propensão à Troca da Rede de Telefonia Móvel — Caso de Estudo Distrito de Chongoene.</p>
+<span class="small">Licenciatura em Matemática com Especialização em Ensino — Universidade Save</span>
+</article>
+
+<article class="orient-item">
+<strong>Emídio Salomão Nhaume (2025)</strong>
+<p>Previsão da Demanda Eléctrica do Distrito de Xai-Xai com Aplicação de Modelos de Séries Temporais: Caso série H33EL3 da subestação Tavene (2022–2023).</p>
+<span class="small">Licenciatura em Matemática com Especialização em Ensino — Universidade Save</span>
+</article>
+</div>
+
+<h3 data-pt="Orientação em andamento" data-en="Ongoing supervision">Orientação em andamento</h3>
+
+<div class="orient-list">
+<article class="orient-item">
+<strong>Leonildo Orlando Macuacua (2025)</strong>
+<p>Relação entre Amplitude e Desvio Padrão de um Conjunto de Dados.</p>
+<span class="small">Licenciatura em Matemática com Especialização em Ensino — Universidade Save</span>
+</article>
+</div>
+</div>
 </section>
 
 <!-- MATERIAIS -->
+<section id="materials">
+<div class="wrap">
+<h2 data-pt="Materiais e Recursos Académicos" data-en="Academic Materials and Resources">Materiais e Recursos Académicos</h2>
 
-<section id="materiais">
+<p class="section-intro" data-pt="Nesta biblioteca disponibilizo materiais didáticos, recursos de investigação e ferramentas computacionais para estudantes, docentes e investigadores."
+data-en="This library provides teaching materials, research resources and computational tools for students, lecturers and researchers.">
+Nesta biblioteca disponibilizo materiais didáticos, recursos de investigação e ferramentas computacionais para estudantes, docentes e investigadores.
+</p>
 
-    <h2>Materiais e Recursos</h2>
+<div class="resource-grid">
 
-    <p>
-        Espaço destinado à partilha de materiais didáticos,
-        apresentações, documentos e recursos de apoio académico.
-    </p>
+<article class="resource-card">
+<div class="resource-icon">📚</div>
+<h3>Livros</h3>
+<p>Livros de Matemática, Estatística, Probabilidade, Econometria e outras áreas científicas.</p>
+<span class="small">Materiais disponíveis em PDF.</span>
 
+<div>
+<h4>Métodos Assintóticos em Estatística</h4>
+<p>José Galvão Leite e Julio da Motta Singer (1990). Fundamentos e aplicações. 9.º Simpósio Brasileiro de Probabilidade e Estatística.</p>
+<a href="/materiais/livros/metodos-assintoticos-estatistica-1990.pdf" target="_blank" rel="noopener">📥 Consultar / Descarregar PDF</a>
+</div>
+</article>
+
+<article class="resource-card">
+<div class="resource-icon">📝</div>
+<h3>Listas de exercícios</h3>
+<p>Listas de exercícios, fichas de trabalho, problemas e resoluções comentadas.</p>
+<span class="small">Recursos para estudantes.</span>
+</article>
+
+<article class="resource-card">
+<div class="resource-icon">💻</div>
+<h3>Códigos em R</h3>
+<p>Scripts de R, simulações Monte Carlo, análise estatística e modelação de dados.</p>
+<span class="small">Códigos e exemplos computacionais.</span>
+</article>
+
+<article class="resource-card">
+<div class="resource-icon">📄</div>
+<h3>Artigos científicos</h3>
+<p>Publicações científicas, manuscritos, trabalhos de investigação e preprints.</p>
+<span class="small">Produção científica.</span>
+</article>
+
+<article class="resource-card">
+<div class="resource-icon">🎓</div>
+<h3>Aulas e apresentações</h3>
+<p>Apontamentos, apresentações, slides e materiais de apoio às aulas.</p>
+<span class="small">Materiais pedagógicos.</span>
+</article>
+
+<article class="resource-card">
+<div class="resource-icon">📊</div>
+<h3>Dados e aplicações</h3>
+<p>Conjuntos de dados e exemplos de aplicações de métodos estatísticos.</p>
+<span class="small">Recursos para investigação.</span>
+</article>
+
+</div>
+
+<div class="private-note">
+<h3>🔒 Arquivo pessoal de certificados</h3>
+<p>Os certificados académicos e profissionais são mantidos numa área privada, de acesso exclusivo ao proprietário do website. Não serão publicados nesta biblioteca.</p>
+</div>
+</div>
 </section>
 
-<!-- CONTACTO -->
+<!-- CONTACTOS -->
+<section id="contact">
+<div class="wrap">
+<h2 data-pt="Contacto e ligações institucionais" data-en="Contact and institutional links">Contacto e ligações institucionais</h2>
 
-<section id="contacto">
+<h3 data-pt="Instituições" data-en="Institutions">Instituições</h3>
+<p><a href="https://unisave.ac.mz/" target="_blank" rel="noopener">Universidade Save</a></p>
+<p><a href="https://www.ufmg.br/" target="_blank" rel="noopener">Universidade Federal de Minas Gerais (UFMG)</a></p>
+<p>Ministério da Educação e Cultura de Moçambique <span class="small">(experiência profissional anterior)</span></p>
 
-    <h2>Contacto</h2>
-
-    <p>
-        Para assuntos académicos, científicos ou profissionais,
-        poderá utilizar os seguintes canais de contacto:
-    </p>
-
-    <div class="contact-links">
-
-        <a href="mailto:seuemail@exemplo.com">
-            E-mail
-        </a>
-
-        <a
-            href="https://orcid.org/"
-            target="_blank"
-            rel="noopener noreferrer">
-            ORCID
-        </a>
-
-        <a
-            href="https://www.lattes.cnpq.br/"
-            target="_blank"
-            rel="noopener noreferrer">
-            Currículo Lattes
-        </a>
-
-    </div>
-
+<h3 data-pt="Perfis académicos" data-en="Academic profiles">Perfis académicos</h3>
+<p><a href="https://lattes.cnpq.br/5307470116965404" target="_blank" rel="noopener">Currículo Lattes</a></p>
+<p><a href="https://orcid.org/0009-0008-7613-5098" target="_blank" rel="noopener">ORCID</a></p>
+<p class="small" data-pt="O endereço de e-mail será acrescentado quando for confirmado."
+data-en="An email address can be added once confirmed.">
+O endereço de e-mail será acrescentado quando for confirmado.
+</p>
+</div>
 </section>
 
 </main>
 
-<!-- RODAPÉ -->
-
 <footer>
-
-    <p>
-        © <span id="year"></span>
-        Tiago Chandiona Ernesto Franque
-    </p>
-
-    <p>
-        Perfil Académico e Científico
-    </p>
-
+<div class="wrap footer-row">
+<div>© <span id="year"></span> Tiago Chandiona Ernesto Franque</div>
+<div data-pt="Website académico" data-en="Academic website">Website académico</div>
+</div>
 </footer>
 
 <script>
+const toggle = document.getElementById('langToggle');
+let language = 'pt';
 
-/* ANO AUTOMÁTICO */
+function setLanguage(lang) {
+  language = lang;
+  document.documentElement.lang = lang;
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+  document.querySelectorAll('[data-pt][data-en]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
 
-/* BOTÃO DE IDIOMA */
-
-let currentLanguage = "pt";
-
-function changeLanguage() {
-
-    if (currentLanguage === "pt") {
-
-        currentLanguage = "en";
-
-        alert(
-            "A versão inglesa deverá ser preenchida com a tradução dos conteúdos."
-        );
-
-    } else {
-
-        currentLanguage = "pt";
-
-        alert("Versão em português.");
-
-    }
-
+  toggle.textContent = lang === 'pt' ? 'EN' : 'PT';
 }
 
+toggle.addEventListener('click', () => {
+  setLanguage(language === 'pt' ? 'en' : 'pt');
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
 </body>
