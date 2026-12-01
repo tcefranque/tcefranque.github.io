@@ -489,6 +489,33 @@
     toggle.textContent = lang === 'pt' ? 'EN' : 'PT';
   }
   toggle.addEventListener('click', () => setLanguage(language === 'pt' ? 'en' : 'pt'));
+
+  /* Curvas de distribuição normal flutuantes */
+.normal-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .9;
+}
+
+.normal-curve {
+  position: absolute;
+  width: clamp(240px, 38vw, 520px);
+  height: auto;
+  fill: none;
+  animation: gaussianFloat 24s ease-in-out infinite alternate;
+}
+
+@keyframes gaussianFloat {
+  0% {
+    translate: 0 0;
+  }
+  100% {
+    translate: 0 -24px;
+  }
+}
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
