@@ -129,9 +129,68 @@
     .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:28px}.portrait-frame{justify-self:start;width:246px}nav{gap:10px}.grid{grid-template-columns:1fr}}
     @media(max-width:620px){body{padding:8px}.nav{align-items:flex-start;padding:15px 0;flex-direction:column}nav{gap:8px 13px}nav a{font-size:.82rem}.hero{padding:48px 0}.wrap{width:min(var(--max),calc(100% - 28px))}section{padding:50px 0}}
+  
+    /* Curvas de distribuição normal flutuantes — camada comum a todo o website */
+    body {
+      background: linear-gradient(135deg, #edf4f8 0%, #fbfdfe 48%, #edf4f8 100%);
+    }
+    .normal-background {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden;
+      pointer-events: none; opacity: .9;
+    }
+    .normal-curve {
+      position: absolute; width: clamp(240px, 38vw, 520px); height: auto;
+      fill: none; overflow: visible;
+      animation: gaussianFloat 24s ease-in-out infinite alternate;
+      filter: drop-shadow(0 2px 7px rgba(23,107,135,.08));
+    }
+    .normal-curve .curve-axis { stroke: #6d91a5; stroke-width: 1; opacity: .13; }
+    .normal-curve .curve-line {
+      stroke: #247b9b; stroke-width: 2.1; stroke-linecap: round; opacity: .16;
+    }
+    .curve-a { top: 8%; left: -8%; transform: rotate(-7deg); }
+    .curve-b { top: 35%; right: -10%; animation-delay: -7s; }
+    .curve-b .curve-line { stroke: #c18b2e; opacity: .17; }
+    .curve-c { top: 66%; left: 12%; animation-delay: -13s; }
+    .curve-c .curve-line { stroke: #5b9db5; opacity: .15; }
+    .curve-d { top: 82%; right: 7%; animation-delay: -18s; }
+    .curve-d .curve-line { stroke: #8a79b8; opacity: .14; }
+    @keyframes gaussianFloat {
+      0% { translate: 0 0; }
+      100% { translate: 0 -24px; }
+    }
+    .hero { background: linear-gradient(135deg, rgba(244,248,251,.82), rgba(255,255,255,.78) 72%); }
+    section:nth-of-type(even) { background: rgba(251,252,253,.72); }
+    @media (max-width: 600px) {
+      .normal-curve { width: 76vw; opacity: .75; }
+      .curve-a { left: -25%; } .curve-b { right: -28%; }
+      .curve-c { left: -15%; } .curve-d { right: -22%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .normal-curve { animation: none; } }
+
   </style>
 </head>
 <body>
+
+<div class="normal-background" aria-hidden="true">
+  <svg class="normal-curve curve-a" viewBox="0 0 520 240">
+    <path class="curve-axis" d="M12 210 H508"/>
+    <path class="curve-line" d="M12 210 C105 210 142 196 178 139 C211 87 224 27 260 27 C296 27 309 87 342 139 C378 196 415 210 508 210"/>
+  </svg>
+  <svg class="normal-curve curve-b" viewBox="0 0 520 240">
+    <path class="curve-axis" d="M12 210 H508"/>
+    <path class="curve-line" d="M12 210 C145 210 177 180 205 143 C229 111 237 76 260 76 C283 76 291 111 315 143 C343 180 375 210 508 210"/>
+  </svg>
+  <svg class="normal-curve curve-c" viewBox="0 0 520 240">
+    <path class="curve-axis" d="M12 210 H508"/>
+    <path class="curve-line" d="M12 210 C155 210 194 195 221 123 C239 75 244 13 260 13 C276 13 281 75 299 123 C326 195 365 210 508 210"/>
+  </svg>
+  <svg class="normal-curve curve-d" viewBox="0 0 520 240">
+    <path class="curve-axis" d="M12 210 H508"/>
+    <path class="curve-line" d="M12 210 C91 210 132 185 171 153 C207 124 229 99 260 99 C291 99 313 124 349 153 C388 185 429 210 508 210"/>
+  </svg>
+</div>
+
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home">TCF<span style="color:var(--accent)">.</span></a>
@@ -489,33 +548,6 @@
     toggle.textContent = lang === 'pt' ? 'EN' : 'PT';
   }
   toggle.addEventListener('click', () => setLanguage(language === 'pt' ? 'en' : 'pt'));
-
-  /* Curvas de distribuição normal flutuantes */
-.normal-background {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: .9;
-}
-
-.normal-curve {
-  position: absolute;
-  width: clamp(240px, 38vw, 520px);
-  height: auto;
-  fill: none;
-  animation: gaussianFloat 24s ease-in-out infinite alternate;
-}
-
-@keyframes gaussianFloat {
-  0% {
-    translate: 0 0;
-  }
-  100% {
-    translate: 0 -24px;
-  }
-}
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
