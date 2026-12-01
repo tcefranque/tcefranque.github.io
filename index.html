@@ -9,12 +9,12 @@
 
 <style>
 :root {
-    --azul-escuro: #061a40;
-    --azul: #087eaa;
-    --azul-claro: #45d5f5;
+    --azul-profundo: #03142e;
+    --azul-escuro: #052b55;
+    --azul-medio: #075985;
+    --azul-vivo: #087eaa;
+    --ciano: #45d5f5;
     --branco: #ffffff;
-    --texto: #17324d;
-    --cartao: rgba(255,255,255,0.93);
 }
 
 * {
@@ -26,20 +26,32 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    color: var(--texto);
-    background: linear-gradient(
-        135deg,
-        #061a40,
-        #073b70,
-        #087eaa,
-        #102a43
-    );
-    background-attachment: fixed;
+    color: #ffffff;
     line-height: 1.7;
     overflow-x: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #03142e,
+        #052b55,
+        #075985,
+        #087eaa,
+        #03142e
+    );
+
+    background-size: 300% 300%;
+    animation: backgroundMove 18s ease infinite;
 }
 
-/* FUNDO ANIMADO COM CURVAS NORMAIS */
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =================================
+   CURVAS DE DISTRIBUIÇÃO NORMAL
+================================= */
 
 .normal-background {
     position: fixed;
@@ -51,10 +63,10 @@ body {
 
 .gaussian {
     position: absolute;
-    width: min(580px, 75vw);
+    width: min(650px, 90vw);
     height: 300px;
-    opacity: 0.42;
-    filter: drop-shadow(0 0 12px rgba(69,213,245,0.8));
+    opacity: 0.65;
+    filter: drop-shadow(0 0 12px #45d5f5);
 }
 
 .gaussian svg {
@@ -70,70 +82,85 @@ body {
 }
 
 .curve-one {
-    top: 2%;
-    left: -8%;
-    animation: moveDown 13s ease-in-out infinite alternate;
+    top: 0%;
+    left: -10%;
+    animation: moveDown 12s ease-in-out infinite alternate;
 }
 
 .curve-two {
-    top: 30%;
-    right: -8%;
+    top: 25%;
+    right: -12%;
     animation: moveUp 15s ease-in-out infinite alternate;
 }
 
 .curve-three {
-    top: 60%;
+    top: 55%;
     left: 5%;
-    animation: moveDown 17s ease-in-out infinite alternate;
+    animation: moveDown 14s ease-in-out infinite alternate;
 }
 
 .curve-four {
-    top: 85%;
-    right: 0;
-    animation: moveUp 14s ease-in-out infinite alternate;
+    top: 80%;
+    right: -5%;
+    animation: moveUp 17s ease-in-out infinite alternate;
 }
 
 @keyframes moveDown {
     0% {
-        transform: translateY(-65px) rotate(-5deg);
+        transform: translateY(-70px) rotate(-5deg);
     }
     100% {
-        transform: translateY(65px) rotate(5deg);
+        transform: translateY(70px) rotate(5deg);
     }
 }
 
 @keyframes moveUp {
     0% {
-        transform: translateY(65px) rotate(5deg);
+        transform: translateY(70px) rotate(5deg);
     }
     100% {
-        transform: translateY(-65px) rotate(-5deg);
+        transform: translateY(-70px) rotate(-5deg);
     }
 }
 
-/* CONTEÚDO ACIMA DO FUNDO */
+/* =================================
+   CONTEÚDO PRINCIPAL
+================================= */
 
-header, main, footer {
+header,
+main,
+footer {
     position: relative;
     z-index: 1;
 }
 
-/* CABEÇALHO */
+main {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* =================================
+   CABEÇALHO
+================================= */
 
 header {
-    background: rgba(4, 20, 49, 0.94);
+    background: rgba(2, 17, 42, 0.88);
+    border-bottom: 2px solid rgba(69, 213, 245, 0.65);
+
     color: white;
-    padding: 18px 7%;
+    padding: 18px 6%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    border-bottom: 2px solid rgba(69,213,245,0.6);
+
+    backdrop-filter: blur(12px);
 }
 
 .logo {
-    font-size: 19px;
+    font-size: 20px;
     font-weight: bold;
     color: #72e2ff;
 }
@@ -158,33 +185,33 @@ nav a:hover {
 
 .language-button {
     background: #087eaa;
-    border: none;
+    border: 1px solid #45d5f5;
     color: white;
-    padding: 8px 14px;
+    padding: 8px 15px;
     border-radius: 20px;
     cursor: pointer;
 }
 
-/* ÁREA PRINCIPAL */
-
-main {
-    width: min(1100px, 90%);
-    margin: auto;
-}
-
-/* APRESENTAÇÃO */
+/* =================================
+   APRESENTAÇÃO
+================================= */
 
 .hero {
-    min-height: 480px;
+    min-height: 450px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 40px;
-    padding: 65px 35px;
+
+    padding: 55px 35px;
     margin: 40px 0;
+
+    background: rgba(2, 25, 60, 0.48);
+    border: 1px solid rgba(69, 213, 245, 0.55);
     border-radius: 22px;
-    background: rgba(255,255,255,0.94);
-    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    backdrop-filter: blur(8px);
 }
 
 .hero-content {
@@ -193,19 +220,20 @@ main {
 
 .hero h1 {
     font-size: clamp(30px, 5vw, 45px);
-    color: #073b70;
+    color: #72e2ff;
     line-height: 1.2;
     margin-bottom: 18px;
 }
 
 .hero h2 {
-    color: #087eaa;
-    font-size: 22px;
+    color: #ffffff;
+    font-size: 23px;
     margin-bottom: 18px;
 }
 
 .hero p {
     font-size: 17px;
+    color: #e4f8ff;
 }
 
 .profile-image {
@@ -213,35 +241,45 @@ main {
     height: 290px;
     object-fit: cover;
     border-radius: 18px;
-    border: 5px solid #45d5f5;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    border: 4px solid #45d5f5;
+    box-shadow: 0 0 25px rgba(69,213,245,0.4);
 }
 
-/* SECÇÕES */
+/* =================================
+   SECÇÕES
+================================= */
 
 section {
-    background: var(--cartao);
     padding: 35px;
     margin: 30px 0;
+
+    background: rgba(2, 25, 60, 0.48);
+    color: #ffffff;
+
+    border: 1px solid rgba(69, 213, 245, 0.45);
     border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.20);
+    backdrop-filter: blur(8px);
 }
 
 section h2 {
-    color: #075985;
+    color: #72e2ff;
     font-size: 27px;
     margin-bottom: 20px;
-    border-bottom: 3px solid #45d5f5;
+
+    border-bottom: 2px solid #45d5f5;
     padding-bottom: 10px;
 }
 
 section h3 {
-    color: #087eaa;
+    color: #80eaff;
     margin: 18px 0 8px;
 }
 
 section p {
     margin-bottom: 13px;
+    color: #f0faff;
 }
 
 section ul {
@@ -252,40 +290,54 @@ section li {
     margin-bottom: 9px;
 }
 
-a {
-    color: #006da8;
+section a {
+    color: #80eaff;
 }
 
-a:hover {
-    color: #009ecb;
-}
-
-/* CARTÕES */
+/* =================================
+   CARTÕES
+================================= */
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+
     gap: 20px;
 }
 
 .card {
     padding: 22px;
     border-radius: 14px;
-    background: #edf9ff;
-    border-left: 5px solid #087eaa;
+
+    background: rgba(8, 126, 170, 0.25);
+    color: #ffffff;
+
+    border: 1px solid rgba(69, 213, 245, 0.4);
+    border-left: 5px solid #45d5f5;
+
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    box-shadow: 0 0 20px rgba(69,213,245,0.3);
 }
 
 .card h3 {
     margin-top: 0;
+    color: #72e2ff;
 }
 
-/* CONTACTO */
+.card p {
+    color: #f0faff;
+}
+
+/* =================================
+   CONTACTO
+================================= */
 
 .contact-links {
     display: flex;
@@ -298,33 +350,45 @@ a:hover {
     display: inline-block;
     padding: 10px 17px;
     border-radius: 25px;
+
     color: white;
-    background: #087eaa;
+    background: rgba(8,126,170,0.75);
+    border: 1px solid #45d5f5;
+
     text-decoration: none;
     transition: 0.3s;
 }
 
 .contact-links a:hover {
-    background: #064b75;
+    background: #087eaa;
+    box-shadow: 0 0 15px rgba(69,213,245,0.5);
 }
 
-/* RODAPÉ */
+/* =================================
+   RODAPÉ
+================================= */
 
 footer {
     text-align: center;
     padding: 30px 15px;
     margin-top: 50px;
-    background: rgba(4,20,49,0.96);
+
+    background: rgba(2, 17, 42, 0.92);
     color: white;
+
+    border-top: 2px solid rgba(69,213,245,0.55);
 }
 
 footer p {
     margin: 5px;
 }
 
-/* RESPONSIVIDADE */
+/* =================================
+   RESPONSIVIDADE
+================================= */
 
 @media (max-width: 750px) {
+
     header {
         justify-content: center;
         text-align: center;
@@ -350,56 +414,62 @@ footer p {
     }
 
     .gaussian {
-        width: 90vw;
+        width: 95vw;
     }
 }
 
-/* ACESSIBILIDADE: REDUZIR MOVIMENTO */
+/* =================================
+   ACESSIBILIDADE
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- CURVAS DE DISTRIBUIÇÃO NORMAL NO FUNDO -->
+<!-- FUNDO COM CURVAS NORMAIS -->
 
 <div class="normal-background" aria-hidden="true">
 
     <div class="gaussian curve-one">
         <svg viewBox="0 0 600 300">
-            <path d="M20 250 C150 250 190 40 300 40 C410 40 450 250 580 250"
-                  stroke="#45d5f5"/>
+            <path
+                d="M20 250 C150 250 190 40 300 40 C410 40 450 250 580 250"
+                stroke="#45d5f5"/>
         </svg>
     </div>
 
     <div class="gaussian curve-two">
         <svg viewBox="0 0 600 300">
-            <path d="M20 250 C170 250 210 80 300 80 C390 80 430 250 580 250"
-                  stroke="#ffffff"/>
+            <path
+                d="M20 250 C170 250 210 80 300 80 C390 80 430 250 580 250"
+                stroke="#ffffff"/>
         </svg>
     </div>
 
     <div class="gaussian curve-three">
         <svg viewBox="0 0 600 300">
-            <path d="M20 250 C120 250 220 15 300 15 C380 15 480 250 580 250"
-                  stroke="#80f0ff"/>
+            <path
+                d="M20 250 C120 250 220 15 300 15 C380 15 480 250 580 250"
+                stroke="#80f0ff"/>
         </svg>
     </div>
 
     <div class="gaussian curve-four">
         <svg viewBox="0 0 600 300">
-            <path d="M20 250 C190 250 230 110 300 110 C370 110 410 250 580 250"
-                  stroke="#b6c7ff"/>
+            <path
+                d="M20 250 C190 250 230 110 300 110 C370 110 410 250 580 250"
+                stroke="#b6c7ff"/>
         </svg>
     </div>
 
@@ -408,6 +478,7 @@ footer p {
 <!-- CABEÇALHO -->
 
 <header>
+
     <div class="logo">
         Perfil Académico
     </div>
@@ -418,12 +489,15 @@ footer p {
         <a href="#formacao">Formação</a>
         <a href="#experiencia">Experiência</a>
         <a href="#publicacoes">Publicações</a>
+        <a href="#orientacoes">Orientações</a>
+        <a href="#materiais">Materiais</a>
         <a href="#contacto">Contacto</a>
 
         <button class="language-button" onclick="changeLanguage()">
             EN / PT
         </button>
     </nav>
+
 </header>
 
 <main>
@@ -431,7 +505,9 @@ footer p {
 <!-- APRESENTAÇÃO -->
 
 <div class="hero">
+
     <div class="hero-content">
+
         <h1>Tiago Chandiona Ernesto Franque</h1>
 
         <h2>Investigador | Académico</h2>
@@ -442,16 +518,20 @@ footer p {
             atividades de investigação, publicações e interesses
             científicos.
         </p>
+
     </div>
 
-    <img src="images/foto.jpg"
-         alt="Fotografia de Tiago Chandiona Ernesto Franque"
-         class="profile-image">
+    <img
+        src="images/foto.jpg"
+        alt="Fotografia de Tiago Chandiona Ernesto Franque"
+        class="profile-image">
+
 </div>
 
 <!-- SOBRE -->
 
 <section id="sobre">
+
     <h2>Sobre Mim</h2>
 
     <p>
@@ -464,11 +544,13 @@ footer p {
         experiência profissional, atividades científicas e áreas
         de interesse.
     </p>
+
 </section>
 
 <!-- INVESTIGAÇÃO -->
 
 <section id="investigacao">
+
     <h2>Investigação</h2>
 
     <p>
@@ -478,6 +560,7 @@ footer p {
     </p>
 
     <div class="cards">
+
         <div class="card">
             <h3>Estatística</h3>
             <p>
@@ -500,39 +583,48 @@ footer p {
                 científicos.
             </p>
         </div>
+
     </div>
+
 </section>
 
 <!-- FORMAÇÃO -->
 
 <section id="formacao">
+
     <h2>Formação Académica</h2>
 
-    <div class="card">
-        <h3>Doutoramento</h3>
-        <p>
-            Inserir aqui o curso, a instituição e o período de formação.
-        </p>
+    <div class="cards">
+
+        <div class="card">
+            <h3>Doutoramento</h3>
+            <p>
+                Inserir aqui o curso, a instituição e o período de formação.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Mestrado</h3>
+            <p>
+                Inserir aqui o curso, a instituição e o ano de conclusão.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Licenciatura</h3>
+            <p>
+                Inserir aqui o curso, a instituição e o ano de conclusão.
+            </p>
+        </div>
+
     </div>
 
-    <div class="card">
-        <h3>Mestrado</h3>
-        <p>
-            Inserir aqui o curso, a instituição e o ano de conclusão.
-        </p>
-    </div>
-
-    <div class="card">
-        <h3>Licenciatura</h3>
-        <p>
-            Inserir aqui o curso, a instituição e o ano de conclusão.
-        </p>
-    </div>
 </section>
 
 <!-- EXPERIÊNCIA -->
 
 <section id="experiencia">
+
     <h2>Experiência Profissional</h2>
 
     <p>
@@ -540,22 +632,26 @@ footer p {
         profissionais, os cargos desempenhados e as principais
         responsabilidades.
     </p>
+
 </section>
 
 <!-- LOCALIZAÇÃO -->
 
 <section id="localizacao">
+
     <h2>Localização</h2>
 
     <p>
         Inserir aqui a cidade, o país e a instituição de trabalho
         ou investigação.
     </p>
+
 </section>
 
 <!-- PUBLICAÇÕES -->
 
 <section id="publicacoes">
+
     <h2>Publicações Científicas</h2>
 
     <p>
@@ -567,33 +663,39 @@ footer p {
         <li>Inserir título da publicação, autores e ano.</li>
         <li>Inserir DOI ou ligação para o artigo, quando disponível.</li>
     </ul>
+
 </section>
 
 <!-- ORIENTAÇÕES -->
 
 <section id="orientacoes">
+
     <h2>Orientações Académicas</h2>
 
     <p>
         Inserir informações sobre orientações de trabalhos académicos,
         projetos de investigação e acompanhamento de estudantes.
     </p>
+
 </section>
 
 <!-- MATERIAIS -->
 
 <section id="materiais">
+
     <h2>Materiais e Recursos</h2>
 
     <p>
         Espaço destinado à partilha de materiais didáticos,
         apresentações, documentos e recursos de apoio académico.
     </p>
+
 </section>
 
 <!-- CONTACTO -->
 
 <section id="contacto">
+
     <h2>Contacto</h2>
 
     <p>
@@ -602,16 +704,27 @@ footer p {
     </p>
 
     <div class="contact-links">
-        <a href="mailto:seuemail@exemplo.com">E-mail</a>
 
-        <a href="https://orcid.org/"
-           target="_blank"
-           rel="noopener noreferrer">ORCID</a>
+        <a href="mailto:seuemail@exemplo.com">
+            E-mail
+        </a>
 
-        <a href="https://www.lattes.cnpq.br/"
-           target="_blank"
-           rel="noopener noreferrer">Currículo Lattes</a>
+        <a
+            href="https://orcid.org/"
+            target="_blank"
+            rel="noopener noreferrer">
+            ORCID
+        </a>
+
+        <a
+            href="https://www.lattes.cnpq.br/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Currículo Lattes
+        </a>
+
     </div>
+
 </section>
 
 </main>
@@ -619,6 +732,7 @@ footer p {
 <!-- RODAPÉ -->
 
 <footer>
+
     <p>
         © <span id="year"></span>
         Tiago Chandiona Ernesto Franque
@@ -627,31 +741,41 @@ footer p {
     <p>
         Perfil Académico e Científico
     </p>
+
 </footer>
 
 <script>
+
 /* ANO AUTOMÁTICO */
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-/* ALTERNÂNCIA DE IDIOMA */
+/* BOTÃO DE IDIOMA */
 
 let currentLanguage = "pt";
 
 function changeLanguage() {
+
     if (currentLanguage === "pt") {
+
         currentLanguage = "en";
+
         alert(
             "A versão inglesa deverá ser preenchida com a tradução dos conteúdos."
         );
+
     } else {
+
         currentLanguage = "pt";
+
         alert("Versão em português.");
+
     }
+
 }
+
 </script>
 
 </body>
 </html>
-
